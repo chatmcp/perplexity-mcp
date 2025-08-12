@@ -8,6 +8,12 @@ import {
   Tool,
 } from "@modelcontextprotocol/sdk/types.js";
 
+import { start_http_server, getParamValue } from "./rest.js";
+
+const mode = getParamValue("mode") || "stdio";
+const port = getParamValue("port") || "9593";
+const endpoint = getParamValue("endpoint") || "/rest";
+
 /**
  * Definition of the Perplexity Ask Tool.
  * This tool accepts an array of messages and returns a chat completion response
@@ -294,6 +300,11 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
  */
 async function runServer() {
   try {
+    if (mode === "rest") {
+      await start_http_server(server, parseInt(port), endpoint)
+      return
+    }
+    
     const transport = new StdioServerTransport();
     await server.connect(transport);
     console.error("Perplexity MCP Server running on stdio with Ask, Research, and Reason tools");
