@@ -9,7 +9,7 @@ importers:
   .:
     dependencies:
       '@modelcontextprotocol/sdk':
-        specifier: ^1.0.1
+        specifier: ^1.17.2
         version: 1.17.2
       axios:
         specifier: ^1.6.2
